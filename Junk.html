@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junk File — The Boring Portfolio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .page-header {
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--grey-2);
+      margin-bottom: 60px;
+    }
+
+    .page-header .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-vt);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 1;
+    }
+
+    .page-header .desc {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--grey-5);
+      max-width: 500px;
+    }
+
+    /* ── JUNK LIST ── */
+    .junk-list { margin-bottom: 80px; }
+
+    .junk-item {
+      border-bottom: 1px solid var(--grey-2);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 32px;
+      align-items: start;
+      cursor: default;
+      transition: background 0.15s;
+    }
+
+    .junk-item:first-child { border-top: 1px solid var(--grey-2); }
+
+    .junk-item:hover { background: var(--grey-1); padding-left: 12px; padding-right: 12px; margin: 0 -12px; }
+
+    .junk-item .junk-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .junk-item .junk-type {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+    }
+
+    .junk-item .junk-date {
+      font-size: 10px;
+      color: var(--grey-3);
+      letter-spacing: 0.08em;
+    }
+
+    .junk-item .junk-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .junk-item .junk-title {
+      font-family: var(--font-vt);
+      font-size: 22px;
+      color: var(--black);
+      line-height: 1.2;
+    }
+
+    .junk-item .junk-text {
+      font-size: 12px;
+      color: var(--grey-5);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .junk-item .junk-status {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-3);
+      border: 1px solid var(--grey-2);
+      padding: 3px 8px;
+      white-space: nowrap;
+      align-self: start;
+    }
+
+    /* ── SECTION LABEL ── */
+    .junk-section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin: 48px 0 20px;
+    }
+
+    @media (max-width: 768px) {
+      .inner { padding: 0 20px; }
+      .junk-item { grid-template-columns: 1fr; gap: 12px; }
+      .junk-item .junk-status { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">The Boring Portfolio_</a>
+    <ul class="nav-links">
+      <li><a href="media.html">Media</a></li>
+      <li><a href="scrapbook.html">Scrapbook</a></li>
+      <li><a href="junk.html">Junk File</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+    <div class="inner">
+
+      <header class="page-header fade-up">
+        <p class="eyebrow">// section_03</p>
+        <h1>Junk File</h1>
+        <p class="desc">
+          <!--✏️ EDIT -->
+          drafts that didn't go anywhere. ideas I started and abandoned.
+          half-finished things that felt important once.
+          they're still here.
+        </p>
+      </header>
+
+      <!--
+        ✏️ JUNK FILE INSTRUCTIONS:
+        Each .junk-item represents one "piece of junk" — an abandoned draft,
+        a half-thought, an unfinished project.
+
+        Fields:
+        - .junk-type: what kind of thing it is (draft / idea / code / note / project / essay)
+        - .junk-date: when it happened (YYYY.MM or just YYYY)
+        - .junk-title: the name of it
+        - .junk-text: a sentence or two about it. what it was. why it stopped.
+        - .junk-status: abandoned / paused / maybe someday / deleted / lost
+
+        Copy a .junk-item block to add more.
+      -->
+
+      <p class="junk-section-label fade-up-2">// unfinished projects</p>
+
+      <div class="junk-list fade-up-2">
+
+        <div class="junk-item">
+          <div class="junk-meta">
+            <span class="junk-type">project</span>
+            <span class="junk-date">YYYY.MM</span>
+          </div>
+          <div class="junk-body">
+            <div class="junk-title">[ Project Name ]</div>
+            <div class="junk-text">
+              <!--✏️ What it was. Why it stopped. -->
+              describe what this project was. one or two lines.
+              what made you stop.
+            </div>
+          </div>
+          <div class="junk-status">abandoned</div>
+        </div>
+
+        <div class="junk-item">
+          <div class="junk-meta">
+            <span class="junk-type">essay</span>
+            <span class="junk-date">YYYY.MM</span>
+          </div>
+          <div class="junk-body">
+            <div class="junk-title">[ Essay Draft ]</div>
+            <div class="junk-text">
+              started writing this. got to paragraph three and
+              ran out of something — not ideas, just the will to finish.
+            </div>
+          </div>
+          <div class="junk-status">paused</div>
+        </div>
+
+        <div class="junk-item">
+          <div class="junk-meta">
+            <span class="junk-type">idea</span>
+            <span class="junk-date">YYYY.MM</span>
+          </div>
+          <div class="junk-body">
+            <div class="junk-title">[ Idea Title ]</div>
+            <div class="junk-text">
+              wrote it down at 11pm convinced it was something.
+              it might still be.
+            </div>
+          </div>
+          <div class="junk-status">maybe someday</div>
+        </div>
+
+      </div>
+
+      <p class="junk-section-label fade-up-3">// abandoned drafts</p>
+
+      <div class="junk-list fade-up-3">
+
+        <div class="junk-item">
+          <div class="junk-meta">
+            <span class="junk-type">draft</span>
+            <span class="junk-date">YYYY.MM</span>
+          </div>
+          <div class="junk-body">
+            <div class="junk-title">[ Draft Title ]</div>
+            <div class="junk-text">
+              a thing I wrote that never went anywhere. it lives here now.
+            </div>
+          </div>
+          <div class="junk-status">dormant</div>
+        </div>
+
+        <div class="junk-item">
+          <div class="junk-meta">
+            <span class="junk-type">note</span>
+            <span class="junk-date">YYYY.MM</span>
+          </div>
+          <div class="junk-body">
+            <div class="junk-title">[ Note ]</div>
+            <div class="junk-text">
+              a half-thought that never became a full one.
+            </div>
+          </div>
+          <div class="junk-status">lost</div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>// junk file — ongoing accumulation</span>
+    <span><span id="timestamp">—</span></span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

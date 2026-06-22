@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrapbook — The Boring Portfolio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .page-header {
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--grey-2);
+      margin-bottom: 60px;
+    }
+
+    .page-header .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-vt);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 1;
+    }
+
+    .page-header .desc {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--grey-5);
+      max-width: 500px;
+    }
+
+    /* ── MASONRY-LIKE SCRAPBOOK GRID ── */
+    .scrap-grid {
+      columns: 3;
+      column-gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .scrap-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+    }
+
+    /* Image slot */
+    .scrap-img {
+      width: 100%;
+      background: var(--grey-1);
+      border: 1px solid var(--grey-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--grey-4);
+      text-align: center;
+      padding: 32px 16px;
+      min-height: 120px;
+      position: relative;
+    }
+
+    .scrap-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Caption below image */
+    .scrap-caption {
+      padding: 10px 0 4px;
+      font-size: 11px;
+      color: var(--grey-5);
+      line-height: 1.5;
+    }
+
+    .scrap-caption .cap-date {
+      font-size: 9px;
+      color: var(--grey-3);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Quote card variant */
+    .scrap-quote {
+      background: var(--grey-1);
+      border-left: 2px solid var(--grey-3);
+      padding: 20px 20px 20px 24px;
+      font-family: var(--font-vt);
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--black);
+    }
+
+    .scrap-quote .q-source {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--grey-4);
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* Text note variant */
+    .scrap-note {
+      border: 1px solid var(--grey-2);
+      padding: 20px;
+      font-size: 12px;
+      color: var(--grey-5);
+      line-height: 1.8;
+    }
+
+    .scrap-note strong {
+      font-family: var(--font-vt);
+      font-size: 17px;
+      color: var(--black);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .scrap-grid { columns: 2; }
+    }
+
+    @media (max-width: 600px) {
+      .scrap-grid { columns: 1; }
+      .inner { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">The Boring Portfolio_</a>
+    <ul class="nav-links">
+      <li><a href="media.html">Media</a></li>
+      <li><a href="scrapbook.html">Scrapbook</a></li>
+      <li><a href="junk.html">Junk File</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+    <div class="inner">
+
+      <header class="page-header fade-up">
+        <p class="eyebrow">// section_02</p>
+        <h1>Scrapbook</h1>
+        <p class="desc">
+          <!--✏️ EDIT -->
+          fragments I didn't want to lose. screenshots, quotes,
+          images, notes. no particular order. no particular reason.
+        </p>
+      </header>
+
+      <!--
+        ✏️ SCRAPBOOK INSTRUCTIONS:
+        There are 3 item types you can use:
+
+        1. IMAGE SLOT (.scrap-img):
+           - Put your image file in the project folder (e.g. assets/img.jpg)
+           - Replace the placeholder div with: <img src="../assets/img.jpg" alt="description" />
+
+        2. QUOTE CARD (.scrap-quote):
+           - Paste a quote inside. Add the source in .q-source
+
+        3. NOTE (.scrap-note):
+           - A text block with a title and a few lines of writing
+
+        To rearrange, just move the .scrap-item blocks around.
+        The columns layout will handle the visual flow automatically.
+      -->
+
+      <div class="scrap-grid fade-up-2">
+
+        <!-- IMAGE SLOT 1 -->
+        <div class="scrap-item">
+          <div class="scrap-img">[ image / screenshot ]<br>add img tag here</div>
+          <div class="scrap-caption">
+            caption or note about this image
+            <span class="cap-date">YYYY.MM</span>
+          </div>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="scrap-item">
+          <div class="scrap-quote">
+            <!--✏️ Replace with a quote you like -->
+            "the opposite of boredom is not excitement. it's presence."
+            <span class="q-source">— source / author</span>
+          </div>
+        </div>
+
+        <!-- NOTE -->
+        <div class="scrap-item">
+          <div class="scrap-note">
+            <strong>[ note title ]</strong>
+            <!--✏️ A short thought, observation, or memory -->
+            write something here. a thought you had at 2am.
+            something you noticed on a walk. a thing that
+            didn't fit anywhere else.
+          </div>
+        </div>
+
+        <!-- IMAGE SLOT 2 -->
+        <div class="scrap-item">
+          <div class="scrap-img" style="min-height: 180px;">[ image / photo ]<br>add img tag here</div>
+          <div class="scrap-caption">
+            where, when, why you kept it
+            <span class="cap-date">YYYY.MM</span>
+          </div>
+        </div>
+
+        <!-- QUOTE 2 -->
+        <div class="scrap-item">
+          <div class="scrap-quote">
+            "[ another quote that stays with you ]"
+            <span class="q-source">— source</span>
+          </div>
+        </div>
+
+        <!-- NOTE 2 -->
+        <div class="scrap-item">
+          <div class="scrap-note">
+            <strong>[ another note ]</strong>
+            more unfinished thinking here. that's allowed.
+            this is the scrapbook. nothing needs to be finished.
+          </div>
+        </div>
+
+        <!-- IMAGE SLOT 3 -->
+        <div class="scrap-item">
+          <div class="scrap-img" style="min-height: 140px;">[ image ]<br>add img tag here</div>
+          <div class="scrap-caption">
+            a line about it
+            <span class="cap-date">YYYY.MM</span>
+          </div>
+        </div>
+
+        <!-- NOTE 3 -->
+        <div class="scrap-item">
+          <div class="scrap-note">
+            <strong>[ observation ]</strong>
+            keep adding to this. open this file whenever
+            you find something worth keeping.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>// scrapbook — ongoing</span>
+    <span><span id="timestamp">—</span></span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

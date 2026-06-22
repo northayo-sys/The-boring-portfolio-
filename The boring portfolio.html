@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Boring Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    .home-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Hero — two columns */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      min-height: calc(100vh - var(--nav-height) - 80px);
+      padding: 80px 0 60px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+    }
+
+    .hero-quote {
+      font-family: var(--font-vt);
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1.2;
+      color: var(--black);
+      /* ── EDIT: Replace this quote with your own ── */
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--grey-5);
+      max-width: 380px;
+      line-height: 1.8;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* GIF placeholder box */
+    .gif-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4/3;
+      background: var(--grey-1);
+      border: 1px solid var(--grey-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--grey-4);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Corner ticks — archive feel */
+    .gif-frame::before,
+    .gif-frame::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+    }
+    .gif-frame::before { top: 6px; left: 6px; border-top: 1px solid var(--grey-3); border-left: 1px solid var(--grey-3); }
+    .gif-frame::after  { bottom: 6px; right: 6px; border-bottom: 1px solid var(--grey-3); border-right: 1px solid var(--grey-3); }
+
+    .gif-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none; /* shown once src is set via JS or HTML edit */
+    }
+
+    .gif-placeholder-text {
+      font-size: 10px;
+      text-align: center;
+      line-height: 2;
+    }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      border-top: 1px solid var(--grey-2);
+      border-bottom: 1px solid var(--grey-2);
+      padding: 12px 0;
+      display: flex;
+      gap: 40px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+
+    .status-bar span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--grey-3);
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── INDEX TABLE ── */
+    .index-section { margin-bottom: 80px; }
+
+    .index-section h2 {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin-bottom: 24px;
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .index-table tr {
+      border-top: 1px solid var(--grey-2);
+      transition: background 0.15s;
+    }
+
+    .index-table tr:last-child { border-bottom: 1px solid var(--grey-2); }
+
+    .index-table tr:hover { background: var(--grey-1); }
+
+    .index-table td {
+      padding: 16px 12px;
+      vertical-align: middle;
+    }
+
+    .index-table .col-num {
+      font-size: 10px;
+      color: var(--grey-4);
+      width: 48px;
+    }
+
+    .index-table .col-name a {
+      font-family: var(--font-vt);
+      font-size: 22px;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .index-table .col-name a:hover { text-decoration: underline; }
+
+    .index-table .col-desc {
+      font-size: 11px;
+      color: var(--grey-5);
+      padding-left: 24px;
+    }
+
+    .index-table .col-arrow {
+      text-align: right;
+      color: var(--grey-3);
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; min-height: auto; }
+      .home-wrap { padding: 0 20px; }
+      .status-bar { gap: 20px; }
+      .index-table .col-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav>
+    <a class="nav-logo" href="index.html">The Boring Portfolio_</a>
+    <ul class="nav-links">
+      <li><a href="Media.html">Media</a></li>
+      <li><a href="Scrapbook.html">Scrapbook</a></li>
+      <li><a href="Junk.html">Junk File</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ PAGE ══ -->
+  <main class="page">
+    <div class="home-wrap">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left fade-up">
+          <p class="hero-eyebrow">// archive_001 — ongoing</p>
+
+          <!--
+            ✏️  EDIT: Replace the quote below with your own.
+            Keep it short. 1–3 lines. Something that sits with you.
+          -->
+          <h1 class="hero-quote cursor">
+            boredom was never<br>
+            the problem.<br>
+            emptiness is.
+          </h1>
+
+          <p class="hero-sub">
+            <!--
+              ✏️  EDIT: Your one-liner about who you are / what this is.
+            -->
+            a graduate student's unfinished archive.
+            not a highlight reel. just the leftover
+            bits that didn't fit anywhere else.
+          </p>
+        </div>
+
+        <div class="hero-right fade-up-2">
+          <div class="gif-frame">
+            <!--
+              ✏️  HOW TO ADD YOUR GIF:
+              1. Put your .gif file inside the project folder (e.g. assets/mygif.gif)
+              2. Replace the <img> tag below:
+                 <img src="../assets/mygif.gif" alt="your description" style="display:block;" />
+              3. Remove the placeholder text div below once the image is added.
+            -->
+            <div class="gif-placeholder-text">
+              [ GIF GOES HERE ]<br><br>
+              add your .gif file to<br>
+              the project folder,<br>
+              then edit the img tag<br>
+              in index.html
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATUS BAR -->
+      <div class="status-bar fade-up-3">
+        <span><span class="status-dot"></span>status: unfinished</span>
+        <span><span class="status-dot"></span>mode: archive</span>
+        <span><span class="status-dot"></span>mood: post-grad fog</span>
+        <span><span class="status-dot"></span>last updated: <span id="timestamp">—</span></span>
+      </div>
+
+      <!-- INDEX TABLE -->
+      <section class="index-section fade-up-4">
+        <h2>// site index</h2>
+        <table class="index-table">
+          <tbody>
+            <tr>
+              <td class="col-num">01</td>
+              <td class="col-name"><a href="pages/media.html">Media</a></td>
+              <td class="col-desc">things i watched, listened to, consumed — then felt nothing about</td>
+              <td class="col-arrow">→</td>
+            </tr>
+            <tr>
+              <td class="col-num">02</td>
+              <td class="col-name"><a href="pages/scrapbook.html">Scrapbook</a></td>
+              <td class="col-desc">fragments. screenshots. things worth keeping for no clear reason</td>
+              <td class="col-arrow">→</td>
+            </tr>
+            <tr>
+              <td class="col-num">03</td>
+              <td class="col-name"><a href="pages/junk.html">Junk File</a></td>
+              <td class="col-desc">drafts, dead ends, half-ideas, and everything the bin didn't want</td>
+              <td class="col-arrow">→</td>
+            </tr>
+            <tr>
+              <td class="col-num">04</td>
+              <td class="col-name"><a href="pages/about.html">About</a></td>
+              <td class="col-desc">who made this and why they're not sure anymore</td>
+              <td class="col-arrow">→</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span>the boring portfolio — not™</span>
+    <span>made when i had nothing better to do</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

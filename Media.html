@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media — The Boring Portfolio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .page-header {
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--grey-2);
+      margin-bottom: 60px;
+    }
+
+    .page-header .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-vt);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .page-header .desc {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--grey-5);
+      max-width: 500px;
+    }
+
+    /* ── MEDIA GRID ── */
+    .media-section { margin-bottom: 60px; }
+
+    .media-section h2 {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+      margin-bottom: 24px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--grey-2);
+      border: 1px solid var(--grey-2);
+    }
+
+    .media-card {
+      background: var(--white);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .media-card:hover { background: var(--grey-1); }
+
+    .media-card .card-type {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-4);
+    }
+
+    .media-card .card-title {
+      font-family: var(--font-vt);
+      font-size: 20px;
+      color: var(--black);
+      line-height: 1.2;
+    }
+
+    .media-card .card-note {
+      font-size: 11px;
+      color: var(--grey-5);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .media-card .card-rating {
+      font-size: 10px;
+      color: var(--grey-3);
+      margin-top: auto;
+      padding-top: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── LIST FORMAT (music) ── */
+    .media-list { list-style: none; }
+    .media-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--grey-2);
+      align-items: baseline;
+      font-size: 12px;
+    }
+    .media-list .li-num { color: var(--grey-4); font-size: 10px; }
+    .media-list .li-title { font-family: var(--font-vt); font-size: 18px; }
+    .media-list .li-meta { font-size: 10px; color: var(--grey-4); text-align: right; }
+
+    @media (max-width: 768px) {
+      .inner { padding: 0 20px; }
+      .media-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">The Boring Portfolio_</a>
+    <ul class="nav-links">
+      <li><a href="The boring portfolio.html">Home</a></li>
+      <li><a href="Scrapbook.html">Scrapbook</a></li>
+      <li><a href="Junk.html">Junk File</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+    <div class="inner">
+
+      <header class="page-header fade-up">
+        <p class="eyebrow">// section_01</p>
+        <h1>Media</h1>
+        <p class="desc">
+          <!--✏️ EDIT: Your one-liner for this section -->
+          things I consumed. films, music, articles.
+          logged here because the algorithm won't remember them for me.
+        </p>
+      </header>
+
+      <!-- FILMS -->
+      <section class="media-section fade-up-2">
+        <h2>// films + shows</h2>
+        <div class="media-grid">
+
+          <!--
+            ✏️ HOW TO ADD A CARD:
+            Copy the .media-card block below and fill in your own details.
+            card-type: film / series / doc / short
+            card-rating: use dashes for an understated rating, e.g. ■■■□□
+          -->
+
+          <div class="media-card">
+            <span class="card-type">film</span>
+            <div class="card-title">[ Film Title ]</div>
+            <div class="card-note">one line about what it made you feel, or didn't.</div>
+            <div class="card-rating">■■■□□</div>
+          </div>
+
+          <div class="media-card">
+            <span class="card-type">series</span>
+            <div class="card-title">[ Series Name ]</div>
+            <div class="card-note">watched it in one sitting. not sure why.</div>
+            <div class="card-rating">■■■■□</div>
+          </div>
+
+          <div class="media-card">
+            <span class="card-type">doc</span>
+            <div class="card-title">[ Documentary ]</div>
+            <div class="card-note">left the tab open for days before watching.</div>
+            <div class="card-rating">■■□□□</div>
+          </div>
+
+          <div class="media-card">
+            <span class="card-type">film</span>
+            <div class="card-title">[ Film Title ]</div>
+            <div class="card-note">a placeholder that will become a memory.</div>
+            <div class="card-rating">■■■■■</div>
+          </div>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- MUSIC -->
+      <section class="media-section fade-up-3">
+        <h2>// music — currently rotating</h2>
+        <ul class="media-list">
+
+          <!--
+            ✏️ HOW TO ADD A TRACK:
+            Copy an <li> block. li-title = artist / album. li-meta = genre or year.
+          -->
+
+          <li>
+            <span class="li-num">01</span>
+            <span class="li-title">[ Artist — Album ]</span>
+            <span class="li-meta">genre / year</span>
+          </li>
+          <li>
+            <span class="li-num">02</span>
+            <span class="li-title">[ Artist — Album ]</span>
+            <span class="li-meta">genre / year</span>
+          </li>
+          <li>
+            <span class="li-num">03</span>
+            <span class="li-title">[ Artist — Album ]</span>
+            <span class="li-meta">genre / year</span>
+          </li>
+          <li>
+            <span class="li-num">04</span>
+            <span class="li-title">[ Artist — Album ]</span>
+            <span class="li-meta">genre / year</span>
+          </li>
+          <li>
+            <span class="li-num">05</span>
+            <span class="li-title">[ Artist — Album ]</span>
+            <span class="li-meta">genre / year</span>
+          </li>
+
+        </ul>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- READING -->
+      <section class="media-section fade-up-4">
+        <h2>// reading / articles</h2>
+        <div class="media-grid">
+
+          <div class="media-card">
+            <span class="card-type">article</span>
+            <div class="card-title">[ Article Headline ]</div>
+            <div class="card-note">one sentence on why you saved it.</div>
+          </div>
+
+          <div class="media-card">
+            <span class="card-type">book</span>
+            <div class="card-title">[ Book Title ]</div>
+            <div class="card-note">read halfway. left it face-down on a shelf.</div>
+          </div>
+
+          <div class="media-card">
+            <span class="card-type">essay</span>
+            <div class="card-title">[ Essay Title ]</div>
+            <div class="card-note">sent to three people. two read it.</div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>// media log</span>
+    <span><span id="timestamp">—</span></span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

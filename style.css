@@ -1,0 +1,174 @@
+/* ============================================================
+   THE BORING PORTFOLIO — Global Styles
+   Font: Share Tech Mono (digital/calculator aesthetic)
+   Palette: Pure white → barely-there greys
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+:root {
+  --white:    #ffffff;
+  --grey-1:   #f7f7f7;
+  --grey-2:   #eeeeee;
+  --grey-3:   #d8d8d8;
+  --grey-4:   #b0b0b0;
+  --grey-5:   #888888;
+  --black:    #111111;
+
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+  --font-vt:   'VT323', monospace;
+
+  --nav-height: 56px;
+  --max-w: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--white); }
+::-webkit-scrollbar-thumb { background: var(--grey-3); }
+
+/* ── SELECTION ── */
+::selection { background: var(--black); color: var(--white); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-vt);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: var(--black);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-4);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 1px;
+  background: var(--black);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+  transform-origin: left;
+}
+
+.nav-links a:hover { color: var(--black); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--black); }
+.nav-links a.active::after { transform: scaleX(1); }
+
+/* ============================================================
+   PAGE WRAPPER
+   ============================================================ */
+.page {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  border-top: 1px solid var(--grey-2);
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--grey-4);
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-4);
+  border: 1px solid var(--grey-3);
+  padding: 2px 8px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--grey-2);
+  margin: 40px 0;
+}
+
+/* blink cursor effect */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+/* fade in on load */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+.fade-up-2 { animation: fadeUp 0.6s 0.15s ease both; }
+.fade-up-3 { animation: fadeUp 0.6s 0.3s ease both; }
+.fade-up-4 { animation: fadeUp 0.6s 0.45s ease both; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-logo { font-size: 17px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 10px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
